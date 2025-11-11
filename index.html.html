@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalyani Gangavarapu - Data Engineer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #0a0a0b;
+            color: #e4e4e7;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 11, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid #27272a;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 18px;
+            font-weight: 600;
+            color: #06b6d4;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #a1a1aa;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .nav-links a:hover {
+            color: #06b6d4;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: radial-gradient(ellipse at center, rgba(6, 182, 212, 0.05) 0%, transparent 70%);
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%2306b6d4" fill-opacity="0.05"><rect width="1" height="1"/></g></g></svg>') repeat;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-greeting {
+            font-family: 'JetBrains Mono', monospace;
+            color: #06b6d4;
+            font-size: 16px;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #06b6d4;
+            font-weight: 500;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        
+        .hero-description {
+            font-size: 1.1rem;
+            color: #a1a1aa;
+            max-width: 600px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .btn-primary {
+            background: #06b6d4;
+            color: #0a0a0b;
+        }
+        
+        .btn-primary:hover {
+            background: #0891b2;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #06b6d4;
+            border: 2px solid #06b6d4;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(6, 182, 212, 0.1);
+        }
+        
+        /* Code Terminal Effect */
+        .code-terminal {
+            position: absolute;
+            right: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #18181b;
+            border: 1px solid #27272a;
+            border-radius: 12px;
+            padding: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            max-width: 400px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        .terminal-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #27272a;
+        }
+        
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .dot-red { background: #ef4444; }
+        .dot-yellow { background: #eab308; }
+        .dot-green { background: #22c55e; }
+        
+        .code-line {
+            margin-bottom: 8px;
+            opacity: 0;
+            animation: typewriter 0.5s ease forwards;
+        }
+        
+        .code-line:nth-child(1) { animation-delay: 1s; }
+        .code-line:nth-child(2) { animation-delay: 1.5s; }
+        .code-line:nth-child(3) { animation-delay: 2s; }
+        .code-line:nth-child(4) { animation-delay: 2.5s; }
+        
+        .comment { color: #6b7280; }
+        .keyword { color: #06b6d4; }
+        .string { color: #22c55e; }
+        .number { color: #f59e0b; }
+        
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background: #111111;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #06b6d4;
+        }
+        
+        .section-subtitle {
+            color: #6b7280;
+            margin-bottom: 60px;
+            font-size: 1.1rem;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .about-text {
+            font-size: 1.1rem;
+            color: #d1d5db;
+            line-height: 1.8;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .stat-card {
+            background: #18181b;
+            border: 1px solid #27272a;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            border-color: #06b6d4;
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #06b6d4;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .stat-label {
+            color: #a1a1aa;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        /* Skills Section */
+        .skills {
+            padding: 100px 0;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .skill-card {
+            background: #18181b;
+            border: 1px solid #27272a;
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-card:hover {
+            border-color: #06b6d4;
+            transform: translateY(-5px);
+        }
+        
+        .skill-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .skill-icon {
+            font-size: 2rem;
+        }
+        
+        .skill-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #27272a;
+        }
+        
+        .skill-item:last-child {
+            border-bottom: none;
+        }
+        
+        .skill-name {
+            color: #d1d5db;
+            font-weight: 500;
+        }
+        
+        .skill-level {
+            background: #06b6d4;
+            color: #0a0a0b;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        /* Projects Section */
+        .projects {
+            padding: 100px 0;
+            background: #111111;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+        
+        .project-card {
+            background: #18181b;
+            border: 1px solid #27272a;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            border-color: #06b6d4;
+            transform: translateY(-10px);
+        }
+        
+        .project-header {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            padding: 20px;
+            color: #0a0a0b;
+        }
+        
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .project-type {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        .project-content {
+            padding: 25px;
+        }
+        
+        .project-description {
+            color: #d1d5db;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .tech-tag {
+            background: #27272a;
+            color: #06b6d4;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .project-link {
+            color: #06b6d4;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        
+        .project-link:hover {
+            color: #0891b2;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: #06b6d4;
+            color: #0a0a0b;
+        }
+        
+        .contact-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .contact-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .contact-description {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .contact-item {
+            background: rgba(10, 10, 11, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .contact-info {
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #0a0a0b;
+            color: #6b7280;
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid #27272a;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes typewriter {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .code-terminal {
+                display: none;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">kalyani.py</div>
+            <ul class="nav-links">
+                <li><a href="#home">home</a></li>
+                <li><a href="#about">about</a></li>
+                <li><a href="#skills">skills</a></li>
+                <li><a href="#projects">projects</a></li>
+                <li><a href="#contact">contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-greeting">>>> print("Hello, World!")</div>
+                <h1 class="hero-title">Kalyani Gangavarapu</h1>
+                <h2 class="hero-subtitle">Data Engineer</h2>
+                <p class="hero-description">
+                    Architecting robust, scalable data solutions that transform raw data into business value. 
+                    Specialized in ETL/ELT pipelines, data warehousing, and cloud-native data platforms with 8+ years 
+                    of experience building enterprise-grade data infrastructure across Azure, AWS, and GCP ecosystems.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="code-terminal">
+            <div class="terminal-header">
+                <div class="terminal-dot dot-red"></div>
+                <div class="terminal-dot dot-yellow"></div>
+                <div class="terminal-dot dot-green"></div>
+            </div>
+            <div class="code-line"><span class="comment"># Building data pipelines</span></div>
+            <div class="code-line"><span class="keyword">import</span> <span class="string">apache_spark</span> <span class="keyword">as</span> spark</div>
+            <div class="code-line">pipeline = <span class="string">"ETL_SUCCESS"</span></div>
+            <div class="code-line"><span class="keyword">print</span>(<span class="string">"Data flowing!"</span>)</div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About</h2>
+            <p class="section-subtitle">Architecting enterprise-scale data solutions and modern data platforms</p>
+            
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        I'm a seasoned Data Engineer with a Master's in Computer Science and over 8 years of hands-on 
+                        experience architecting, developing, and maintaining robust, scalable data solutions. I specialize 
+                        in designing end-to-end data pipelines that handle the entire data lifecycle from ingestion to 
+                        transformation, storage, and analytics.
+                    </p>
+                    <br>
+                    <p>
+                        From modernizing legacy SSIS packages to cloud-native Azure Data Factory pipelines at MD Anderson 
+                        Cancer Center, to building real-time analytics platforms at Johnson Controls, I bring expertise 
+                        in cloud-first data architecture. My work has consistently delivered 40%+ performance improvements 
+                        and significant cost reductions.
+                    </p>
+                    <br>
+                    <p>
+                        My expertise spans the full spectrum of data engineering: ETL/ELT pipeline development, data 
+                        warehouse design, real-time streaming analytics, and cloud infrastructure automation. I'm passionate 
+                        about building data platforms that are not only performant and scalable but also maintainable and secure.
+                    </p>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-number">8+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Data Pipelines Built</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Cloud Platforms</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">40%</div>
+                        <div class="stat-label">Performance Improvement</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">Skills</h2>
+            <p class="section-subtitle">Comprehensive expertise across the modern data engineering stack</p>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-icon">🔧</div>
+                        <div class="skill-title">Data Engineering</div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">ETL/ELT Pipeline Development</span>
+                        <span class="skill-level">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Data Warehouse Architecture</span>
+                        <span class="skill-level">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Real-time Data Processing</span>
+                        <span class="skill-level">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Data Lake Design</span>
+                        <span class="skill-level">Expert</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-icon">💻</div>
+                        <div class="skill-title">Programming & Tools</div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Python</span>
+                        <span class="skill-level">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">SQL</span>
+                        <span class="skill-level">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Scala</span>
+                        <span class="skill-level">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Apache Spark</span>
+                        <span class="skill-level">Expert</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-icon">📊</div>
+                        <div class="skill-title">Analytics & BI</div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Power BI</span>
+                        <span class="skill-level">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Azure Synapse Analytics</span>
+                        <span class="skill-level">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Data Modeling</span>
+                        <span class="skill-level">Advanced</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Performance Optimization</span>
+                        <span class="skill-level">Advanced</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-icon">☁️</div>
+                        <div class="skill-title">Cloud Platforms</div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Microsoft Azure</span>
+                        <span class="skill-level">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">AWS</span>
+                        <span class="skill-level">Advanced</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Google Cloud Platform</span>
+                        <span class="skill-level">Advanced</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Snowflake</span>
+                        <span class="skill-level">Advanced</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <p class="section-subtitle">Enterprise-scale data engineering solutions across healthcare and manufacturing</p>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Healthcare Data Platform</h3>
+                        <p class="project-type">MD Anderson Cancer Center • Cloud Migration</p>
+                    </div>
+                    <div class="project-content">
+                        <p class="project-description">
+                            Architected and deployed a modern cloud-native enterprise data analytics platform using Microsoft 
+                            Azure and Microsoft Fabric. Migrated legacy SSIS packages to Azure Data Factory, achieving 40% 
+                            performance improvement and seamless integration across Dev, QA, and Prod environments.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Azure Data Factory</span>
+                            <span class="tech-tag">Microsoft Fabric</span>
+                            <span class="tech-tag">Azure Synapse</span>
+                            <span class="tech-tag">Databricks</span>
+                            <span class="tech-tag">Power BI</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">→ Architecture</a>
+                            <a href="#" class="project-link">→ Case Study</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">IoT Analytics Platform</h3>
+                        <p class="project-type">Johnson Controls • Real-time Processing</p>
+                    </div>
+                    <div class="project-content">
+                        <p class="project-description">
+                            Built scalable real-time analytics platform using Azure Stream Analytics for processing IoT sensor data 
+                            from building systems. Implemented ETL pipelines with Azure Data Factory and deployed ML models via 
+                            Azure ML, reducing storage costs by 30% and improving query performance by 40%.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Azure Stream Analytics</span>
+                            <span class="tech-tag">Azure Data Lake</span>
+                            <span class="tech-tag">Apache Spark</span>
+                            <span class="tech-tag">Scala</span>
+                            <span class="tech-tag">Terraform</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">→ Live Dashboard</a>
+                            <a href="#" class="project-link">→ Documentation</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Healthcare Analytics Migration</h3>
+                        <p class="project-type">UnitedHealth Group • Cloud Modernization</p>
+                    </div>
+                    <div class="project-content">
+                        <p class="project-description">
+                            Led migration of on-premises healthcare data infrastructure to Azure cloud environment. 
+                            Developed high-performance ETL pipelines using Azure Data Factory and Apache Spark, 
+                            migrated legacy MapReduce programs to Spark, cutting processing time by 50%.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Azure HDInsight</span>
+                            <span class="tech-tag">Apache Spark</span>
+                            <span class="tech-tag">Informatica</span>
+                            <span class="tech-tag">BigQuery</span>
+                            <span class="tech-tag">Apache Airflow</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">→ Migration Guide</a>
+                            <a href="#" class="project-link">→ Performance Metrics</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2 class="contact-title">Let's Build Something Amazing</h2>
+                <p class="contact-description">
+                    Interested in collaborating on data engineering projects or discussing modern data architecture challenges? 
+                    I'm always excited to work on building scalable data solutions that drive business value.
+                </p>
+                
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-info">kalyanikal29@gmail.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">💼</div>
+                        <div class="contact-info"><a href="https://www.linkedin.com/in/kalyani-gangavarapu-809234118" target="_blank" style="color: inherit; text-decoration: none;">LinkedIn</a></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-info">Houston, TX</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Kalyani Gangavarapu • Data Engineer</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10, 10, 11, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(10, 10, 11, 0.95)';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.stat-card, .skill-card, .project-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
